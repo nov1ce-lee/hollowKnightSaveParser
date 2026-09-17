@@ -20,6 +20,19 @@ window.GAMES.silksong = {
             setValue: (save, val) => save.ShellShards = parseInt(val)
         },
         {
+            name: "羽毛笔颜色",
+            type: "select",
+            desc: "修改地图&羽毛笔的外观。<b>白色</b>为沙克拉出售的普通羽毛笔；<b>红色</b>和<b>紫色</b>为特罗比奥相关的稀有外观。颜色仅影响外观，制图功能相同。",
+            options: [
+                { value: 0, label: "未获得" },
+                { value: 1, label: "白色羽毛笔" },
+                { value: 2, label: "红色羽毛笔" },
+                { value: 3, label: "紫色羽毛笔" }
+            ],
+            getValue: (save) => Number.isInteger(save.QuillState) ? save.QuillState : 0,
+            setValue: (save, val) => save.QuillState = parseInt(val, 10)
+        },
+        {
             name: "沙克拉",
             type: "boolean",
             trueText: "日志已记录",
@@ -434,7 +447,7 @@ window.GAMES.silksong = {
                 { 
                     name: "掘洞钻", 
                     checkTools: (toolsMap) => toolsMap["Screw Attack"]?.IsUnlocked, 
-                    icon: "https://huiji-public.huijistatic.com/hkss/uploads/8/85/Delver%27s_Drill.png",
+                    icon: "https://huiji-public.huijistatic.com/hkss/uploads/5/59/Delvers_Drill.png",
                     wiki: "https://hkss.huijiwiki.com/wiki/掘洞钻" 
                 },
                 { 

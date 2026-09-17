@@ -815,6 +815,21 @@
                         item.setValue(save, val);
                         window.SaveRenderer.renderResult(save, gameConfig);
                     };
+                } else if (item.type === 'select') {
+                    input = document.createElement("select");
+
+                    (item.options || []).forEach(option => {
+                        const opt = document.createElement("option");
+                        opt.value = String(option.value);
+                        opt.textContent = option.label;
+                        opt.selected = String(currentValue) === String(option.value);
+                        input.appendChild(opt);
+                    });
+
+                    input.onchange = (e) => {
+                        item.setValue(save, e.target.value);
+                        window.SaveRenderer.renderResult(save, gameConfig);
+                    };
                 }
 
                 if (input) {
