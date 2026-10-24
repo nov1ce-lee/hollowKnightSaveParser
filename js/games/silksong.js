@@ -1093,7 +1093,7 @@ window.GAMES.silksong = {
                     desc: "位于深坞的右下角，需要蛛攀术和飞针冲刺",
                     locationImage: "https://huiji-public.huijistatic.com/hkss/uploads/a/a6/Mapshot_SS_Spool_Fragment_11.png",
                     icon: "https://huiji-public.huijistatic.com/hkss/uploads/6/63/Spool_Fragment.png",
-                    sceneCheck: { scene: "Bone_East_13", id: "Silk Spool", type: "bool" },
+                    sceneCheck: { scene: "Dock_03c", id: "Silk Spool", type: "bool" },
                     unit: 0
                 },
                 { 
@@ -1173,7 +1173,7 @@ window.GAMES.silksong = {
                     desc: "位于深坞，熔炉之女的左下侧",
                     locationImage: "https://huiji-public.huijistatic.com/hkss/uploads/7/79/Mapshot_SS_Spool_Fragment_02.png",
                     icon: "https://huiji-public.huijistatic.com/hkss/uploads/6/63/Spool_Fragment.png",
-                    sceneCheck: { scene: "Dock_03c", id: "Silk Spool", type: "bool" },
+                    sceneCheck: { scene: "Bone_East_13", id: "Silk Spool", type: "bool" },
                     unit: 0
                 },
                 { 
