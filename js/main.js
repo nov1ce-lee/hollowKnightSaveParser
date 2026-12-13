@@ -2,6 +2,8 @@ let currentGame = window.GAMES.hollow;
 window.currentSave = null;     // The playerData object (used for calculation)
 window.currentFullJson = null; // The full JSON object (root)
 let currentMeta = null;     // Metadata for export
+let currentFileName = "";
+let isSeaOfSorrowView = false;
 
 document.getElementById("parseBtn").onclick = async () => {
     const fileInput = document.getElementById("fileInput");
@@ -18,12 +20,16 @@ document.getElementById("parseBtn").onclick = async () => {
         
         currentFullJson = parsed.json;
         currentMeta = parsed.meta;
+        currentFileName = file.name || "";
         // Assume structure is { playerData: ... } or root is playerData.
         // Based on hollow.js keys (e.g. hasDash), if root has them, use root.
         // Usually HK saves are { "playerData": { ... }, ... }
         currentSave = currentFullJson.playerData || currentFullJson;
 
         window.SaveRenderer.renderResult(currentSave, currentGame, currentFullJson);
+        if (window.SeaOfSorrow) {
+            window.SeaOfSorrow.render(currentSave, currentFullJson, currentFileName);
+        }
         
         // Ensure rescue button text is correct for the current game
         const rescueBtn = document.getElementById("rescueBtn");
@@ -247,6 +253,42 @@ function updateModifierVisibility() {
 
 document.getElementById("modifierToggle").onchange = updateModifierVisibility;
 
+function setSilksongSection(section) {
+    const nav = document.getElementById("silksongSectionNav");
+    const baseView = document.getElementById("baseGameView");
+    const dlcView = document.getElementById("seaOfSorrowPanel");
+    const isSilksong = currentGame && currentGame.id === "silksong";
+
+    if (nav) nav.style.display = isSilksong ? "flex" : "none";
+    isSeaOfSorrowView = isSilksong && section === "dlc";
+    if (baseView) baseView.style.display = isSeaOfSorrowView ? "none" : "block";
+    if (dlcView) dlcView.style.display = isSeaOfSorrowView ? "block" : "none";
+
+    document.getElementById("silksongBaseTab")?.classList.toggle("active", !isSeaOfSorrowView);
+    document.getElementById("silksongDlcTab")?.classList.toggle("active", isSeaOfSorrowView);
+
+    if (isSeaOfSorrowView) {
+        window.SeaOfSorrow?.render(currentSave, currentFullJson, currentFileName);
+    } else if (isSilksong && currentSave) {
+        isJournalView = false;
+        isRescueView = false;
+        isMemoryLocketView = false;
+        document.getElementById("journalPanel").style.display = "none";
+        document.getElementById("rescuePanel").style.display = "none";
+        document.getElementById("memoryLocketPanel").style.display = "none";
+        document.getElementById("journalBtn").textContent = "浏览猎人日志";
+        document.getElementById("rescueBtn").textContent = getRescueButtonText(false);
+        document.getElementById("memoryLocketBtn").textContent = "浏览忆境纪念盒收集情况";
+        document.getElementById("missingList").style.display = "block";
+        document.getElementById("result").style.display = "block";
+        window.SaveRenderer.renderResult(currentSave, currentGame, currentFullJson);
+        updateModifierVisibility();
+    }
+}
+
+document.getElementById("silksongBaseTab").onclick = () => setSilksongSection("base");
+document.getElementById("silksongDlcTab").onclick = () => setSilksongSection("dlc");
+
 function switchGame(gameId) {
     if (!window.GAMES || !window.GAMES[gameId]) return;
 
@@ -320,6 +362,15 @@ function switchGame(gameId) {
     currentSave = null;
     currentFullJson = null;
     currentMeta = null;
+    currentFileName = "";
+    isSeaOfSorrowView = false;
+
+    const seaOfSorrowPanel = document.getElementById("seaOfSorrowPanel");
+    if (seaOfSorrowPanel) {
+        seaOfSorrowPanel.style.display = "none";
+        seaOfSorrowPanel.innerHTML = "";
+    }
+    setSilksongSection("base");
     
     updateModifierVisibility();
 }

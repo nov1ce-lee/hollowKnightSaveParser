@@ -531,6 +531,447 @@ a.item:hover {
     background: #5c657a;
 }
 
+/* Silksong expansion view */
+.silksong-section-nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: -22px auto 26px;
+}
+
+.silksong-section-nav button {
+    border: 1px solid var(--border-accent);
+    border-radius: 999px;
+    padding: 9px 20px;
+    color: var(--text-muted);
+    background: rgba(10, 15, 26, 0.75);
+    font: 600 0.95rem 'Spectral', serif;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.silksong-section-nav button:hover,
+.silksong-section-nav button.active {
+    color: #d6edf5;
+    border-color: #7db6c9;
+    background: rgba(49, 104, 123, 0.25);
+}
+
+.sea-of-sorrow-panel {
+    padding: 0;
+    overflow: hidden;
+    border-left-color: #5c9aaf;
+}
+
+.sos-hero {
+    padding: 30px 34px 24px;
+    background: linear-gradient(120deg, rgba(27, 70, 84, 0.65), rgba(15, 24, 40, 0.9) 62%, rgba(20, 35, 49, 0.65));
+    border-bottom: 1px solid rgba(143, 197, 209, 0.2);
+}
+
+.sos-kicker {
+    display: block;
+    color: #83bdca;
+    font: 700 0.72rem 'Cinzel', serif;
+    letter-spacing: 0.17em;
+}
+
+.sos-hero h2 {
+    margin: 7px 0 8px;
+    color: #e4f0ed;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.sos-hero p {
+    max-width: 850px;
+    margin: 0;
+    color: #b3c5cb;
+    line-height: 1.65;
+}
+
+.sos-hero-note {
+    margin-top: 15px;
+    padding-left: 12px;
+    border-left: 2px solid #5d9ead;
+    color: #93aab1;
+    font-size: 0.9rem;
+}
+
+.sos-overview,
+.sos-milestones,
+.sos-section,
+.sos-sources {
+    margin: 22px 26px;
+}
+
+.sos-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.sos-stat-card {
+    min-width: 0;
+    padding: 17px 18px 15px;
+    border: 1px solid #323d4d;
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(28, 37, 53, 0.94), rgba(14, 19, 31, 0.96));
+}
+
+.sos-stat-card.accent {
+    border-color: rgba(93, 158, 173, 0.64);
+    box-shadow: inset 0 0 24px rgba(49, 104, 123, 0.11);
+}
+
+.sos-stat-card > span {
+    display: block;
+    color: #9aa9b5;
+    font-size: 0.84rem;
+}
+
+.sos-stat-card > strong {
+    display: block;
+    margin: 3px 0 9px;
+    color: #e4f0ed;
+    font: 700 1.8rem 'Cinzel', serif;
+}
+
+.sos-stat-card > strong small {
+    color: #9daeba;
+    font: 500 0.85rem 'Spectral', serif;
+}
+
+.sos-stat-card > small {
+    color: #758695;
+    font-size: 0.76rem;
+}
+
+.sos-progress {
+    height: 5px;
+    overflow: hidden;
+    margin: 5px 0 8px;
+    border-radius: 99px;
+    background: #27303d;
+}
+
+.sos-progress i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #498294, #add8d4);
+    transition: width 0.2s ease;
+}
+
+.sos-milestones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.sos-fish-progress-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 12px 0 8px;
+}
+
+.sos-fish-progress-title strong { color: #b9cbd0; font-size: 0.88rem; }
+.sos-fish-progress-title span { color: #748793; font-size: 0.74rem; }
+.sos-fish-section .sos-milestones { margin: 0 0 16px; gap: 9px; }
+
+.sos-milestone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #303b49;
+    border-radius: 8px;
+    background: rgba(12, 18, 29, 0.72);
+}
+
+.sos-milestone > b {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border: 1px solid #4b6472;
+    border-radius: 50%;
+    color: #bed4d5;
+    font: 700 0.9rem 'Cinzel', serif;
+}
+
+.sos-milestone span { min-width: 0; flex: 1; }
+.sos-milestone strong, .sos-milestone small { display: block; }
+.sos-milestone strong { color: #c8d6dc; font-size: 0.82rem; }
+.sos-milestone small { margin-top: 2px; color: #758794; font-size: 0.72rem; line-height: 1.35; }
+.sos-milestone em { color: #7e8e9b; font-size: 0.68rem; font-style: normal; white-space: nowrap; }
+.sos-milestone.reached { border-color: rgba(93, 158, 173, 0.72); background: rgba(42, 87, 99, 0.2); }
+.sos-milestone.reached > b { border-color: #6ca7b4; background: rgba(87, 152, 164, 0.2); color: #c8ece7; }
+.sos-milestone.reached em { color: #9dd1c8; }
+
+.sos-section {
+    padding: 22px;
+    border: 1px solid #303a49;
+    border-radius: 10px;
+    background: rgba(11, 17, 28, 0.68);
+}
+
+.sos-section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.sos-section-head h3 {
+    margin: 3px 0 0;
+    color: #dce7e8;
+    font-size: 1.2rem;
+}
+
+.sos-section-count {
+    color: #a8cdd0;
+    font: 600 0.94rem 'Cinzel', serif;
+    white-space: nowrap;
+}
+
+.sos-help {
+    margin: 0 0 15px;
+    color: #8695a1;
+    font-size: 0.86rem;
+}
+
+.sos-check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.sos-check-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #303a49;
+    border-radius: 8px;
+    background: rgba(17, 24, 36, 0.82);
+    cursor: pointer;
+}
+
+.sos-check-row:hover { border-color: #536c7d; }
+.sos-check-row.is-done { background: rgba(42, 81, 83, 0.18); border-color: rgba(88, 144, 139, 0.45); }
+.sos-check-row input, .sos-fish-check input { width: 17px; height: 17px; flex: 0 0 17px; accent-color: #70a9a4; }
+.sos-check-row input:disabled, .sos-fish-check input:disabled { opacity: 0.9; }
+.sos-check-copy { min-width: 0; flex: 1; }
+.sos-check-copy strong, .sos-check-copy small { display: block; }
+.sos-check-copy strong { color: #cbd7dc; font-size: 0.91rem; }
+.sos-check-copy small { margin-top: 3px; color: #84939e; font-size: 0.77rem; line-height: 1.4; }
+.sos-source-tag { padding: 3px 7px; border-radius: 99px; color: #909ca4; background: rgba(100, 113, 128, 0.15); font-size: 0.67rem; white-space: nowrap; }
+.sos-source-tag.auto { color: #9bd2c8; background: rgba(78, 139, 127, 0.2); }
+.sos-source-tag.manual { color: #b6c5ce; }
+
+.sos-route {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    counter-reset: route;
+}
+
+.sos-route li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px;
+    border-radius: 7px;
+    background: rgba(24, 33, 47, 0.8);
+    color: #aebcc5;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.sos-route li > span { min-width: 0; }
+.sos-route li > span strong,
+.sos-route li > span small { display: block; }
+.sos-route li > span strong { margin: 0 0 4px; color: #cedde0; font-size: 0.88rem; }
+.sos-route li > span small { color: #91a0ab; font-size: 0.79rem; line-height: 1.5; }
+.sos-route li b { color: #8fc1c4; font: 700 0.9rem 'Cinzel', serif; }
+.sos-wish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.sos-fish-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: end; gap: 8px; }
+.sos-visible-count { color: #82939e; font-size: 0.74rem; white-space: nowrap; }
+.sos-quiet-button {
+    border: 1px solid #3d5362;
+    border-radius: 6px;
+    padding: 7px 10px;
+    color: #a8c4cc;
+    background: rgba(25, 41, 54, 0.7);
+    font: 500 0.78rem 'Spectral', serif;
+    cursor: pointer;
+}
+.sos-quiet-button:hover { border-color: #78aeb8; color: #d9eeea; }
+
+.sos-lure-order {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 4px 0 15px;
+    padding: 11px 13px;
+    border: 1px solid rgba(87, 137, 152, 0.38);
+    border-radius: 7px;
+    background: rgba(35, 70, 82, 0.16);
+    color: #9fb5bd;
+    font-size: 0.8rem;
+}
+.sos-lure-order b { color: #c2d7d8; }
+.sos-lure-order span { color: #c2d9d8; }
+.sos-lure-order i { color: #688998; font-style: normal; }
+.sos-lure-order small { flex-basis: 100%; color: #788d98; font-size: 0.72rem; }
+
+.sos-filters {
+    display: grid;
+    grid-template-columns: minmax(210px, 2fr) repeat(4, minmax(115px, 1fr));
+    gap: 9px;
+    margin-bottom: 10px;
+}
+
+.sos-filters label { min-width: 0; }
+.sos-filters label > span { display: block; margin: 0 0 4px 2px; color: #8798a3; font-size: 0.72rem; }
+.sos-filters input, .sos-filters select {
+    width: 100%;
+    min-height: 38px;
+    border: 1px solid #354454;
+    border-radius: 6px;
+    padding: 7px 9px;
+    outline: none;
+    color: #c3d0d7;
+    background: #111a28;
+    font: 0.83rem 'Spectral', serif;
+}
+.sos-filters input:focus, .sos-filters select:focus { border-color: #70a9b1; box-shadow: 0 0 0 2px rgba(81, 144, 157, 0.14); }
+.sos-filter-status { margin: 10px 2px 13px; color: #7e919c; font-size: 0.75rem; }
+
+.sos-fish-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.sos-bait-heading {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 8px 0 -3px;
+    padding: 9px 11px;
+    border-left: 2px solid #669ba7;
+    color: #b4d0d3;
+    background: linear-gradient(90deg, rgba(61, 111, 124, 0.19), transparent);
+    font: 600 0.93rem 'Cinzel', serif;
+}
+.sos-bait-heading small { color: #778f9a; font: 0.72rem 'Spectral', serif; }
+
+.sos-fish-card {
+    min-width: 0;
+    overflow: hidden;
+    padding: 13px;
+    border: 1px solid #303d4b;
+    border-radius: 8px;
+    background: linear-gradient(155deg, rgba(26, 35, 48, 0.94), rgba(15, 21, 32, 0.96));
+    transition: border-color 0.2s, background 0.2s;
+}
+.sos-fish-card:hover { border-color: #5d8791; }
+.sos-fish-card.is-caught { border-color: rgba(83, 143, 132, 0.55); background: linear-gradient(155deg, rgba(32, 60, 60, 0.52), rgba(15, 24, 32, 0.96)); }
+.sos-fish-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sos-fish-check { display: inline-flex; align-items: center; gap: 6px; color: #8799a2; font-size: 0.7rem; cursor: pointer; }
+.sos-fish-card.is-caught .sos-fish-check { color: #a9d5c9; }
+.sos-fish-id { color: #627381; font: 0.68rem 'Cinzel', serif; }
+.sos-fish-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 7px; }
+.sos-fish-title h4 { margin: 0; color: #d3e0e1; font-size: 1rem; line-height: 1.3; }
+.sos-fish-title small { display: block; margin-top: 2px; color: #758894; font-size: 0.7rem; }
+.sos-difficulty { padding: 2px 6px; border-radius: 99px; color: #c7d1b5; background: rgba(112, 128, 78, 0.2); font-size: 0.67rem; white-space: nowrap; }
+.sos-difficulty.d-困难 { color: #d1aaa1; background: rgba(153, 72, 62, 0.17); }
+.sos-difficulty.d-简单 { color: #a9cfbe; background: rgba(64, 128, 99, 0.18); }
+.sos-fish-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 7px; }
+.sos-lure-tag, .sos-alt-tag { display: inline-block; padding: 3px 7px; border-radius: 99px; font-size: 0.66rem; }
+.sos-lure-tag.lure-0 { color: #c8d7d4; background: rgba(99, 132, 121, 0.2); }
+.sos-lure-tag.lure-1 { color: #e2c194; background: rgba(161, 109, 52, 0.2); }
+.sos-lure-tag.lure-2 { color: #a9d0ed; background: rgba(65, 112, 161, 0.23); }
+.sos-alt-tag { color: #9eabb5; background: rgba(103, 114, 130, 0.17); }
+.sos-spot-list { padding: 0; margin: 0; list-style: none; }
+.sos-spot-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 7px; padding: 7px 0; border-top: 1px solid rgba(255,255,255,0.055); }
+.sos-spot-list li > span { overflow: hidden; color: #aab8c0; font-size: 0.73rem; text-overflow: ellipsis; white-space: nowrap; }
+.sos-spot-list li > b { color: #b6d6cf; font: 600 0.74rem 'Cinzel', serif; }
+.sos-spot-list li > em { grid-column: 1 / -1; color: #788a95; font-size: 0.65rem; font-style: normal; }
+.sos-spot-list li > small { grid-column: 1 / -1; color: #a58b69; font-size: 0.66rem; }
+.sos-more-spots { margin-top: 4px; border-top: 0; background: transparent; box-shadow: none; }
+.sos-more-spots summary { padding: 5px 0; color: #83aeb8; font: 0.71rem 'Spectral', serif; cursor: pointer; }
+.sos-more-spots[open] { padding-bottom: 4px; }
+.sos-map-link { position: relative; display: block; overflow: hidden; height: 190px; margin-top: 7px; border: 1px solid rgba(255,255,255,0.055); border-radius: 5px; background: #0a111b; }
+.sos-map-link img { display: block; box-sizing: border-box; width: 100%; height: 100%; padding: 4px; object-fit: contain; object-position: center; opacity: 0.88; transition: opacity 0.2s; }
+.sos-map-link:hover img { opacity: 1; }
+.sos-map-link span { position: absolute; right: 6px; bottom: 6px; padding: 3px 6px; border-radius: 4px; color: #d8e8e5; background: rgba(7, 12, 20, 0.82); font-size: 0.65rem; }
+.sos-map-viewer { position: fixed; z-index: 10000; inset: 0; display: none; place-items: center; padding: 14px; background: rgba(3, 7, 12, 0.94); backdrop-filter: blur(5px); }
+.sos-map-viewer.is-open { display: grid; }
+.sos-map-dialog { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; width: min(1280px, 100%); height: min(920px, calc(100dvh - 28px)); padding: 12px; border: 1px solid #3a5362; border-radius: 10px; background: #0c131e; box-shadow: 0 20px 80px rgba(0, 0, 0, 0.62); }
+.sos-map-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.sos-map-toolbar > strong { overflow: hidden; color: #d7e5e7; font-size: 0.95rem; text-overflow: ellipsis; white-space: nowrap; }
+.sos-map-controls { display: flex; flex: 0 0 auto; gap: 6px; }
+.sos-map-controls button { min-width: 38px; min-height: 36px; border: 1px solid #405464; border-radius: 6px; padding: 6px 10px; color: #c4d4d8; background: #172331; font: 600 0.82rem 'Spectral', serif; cursor: pointer; }
+.sos-map-controls button:hover, .sos-map-controls button:focus-visible { border-color: #78b2bf; color: #edf7f3; background: #203644; }
+.sos-map-stage { display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; background-color: #070c14; background-image: radial-gradient(rgba(125, 154, 164, 0.12) 0.7px, transparent 0.7px); background-size: 12px 12px; cursor: grab; touch-action: none; }
+.sos-map-stage.is-dragging { cursor: grabbing; }
+.sos-map-original { display: block; max-width: 100%; max-height: 100%; line-height: 0; transform: translate(0, 0); will-change: transform; }
+.sos-map-original img { display: block; width: auto; height: auto; max-width: calc(100vw - 56px); max-height: calc(100dvh - 118px); transform: scale(1); transform-origin: center center; user-select: none; -webkit-user-drag: none; }
+.sos-map-hint { margin: 0; color: #91a4ae; font-size: 0.75rem; text-align: center; }
+.sos-empty { grid-column: 1 / -1; padding: 28px; border: 1px dashed #3d4d5a; border-radius: 8px; color: #8798a2; text-align: center; }
+
+.sos-sources { display: grid; gap: 6px; padding: 16px 18px; border-top: 1px solid #303a49; color: #84949e; font-size: 0.76rem; line-height: 1.55; }
+.sos-sources strong { color: #a8b9c1; font-size: 0.78rem; }
+.sos-sources a { color: #84b9c1; }
+.sos-sources small { color: #667884; }
+
+@media (max-width: 1000px) {
+    .sos-fish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sos-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .sos-filters .sos-search { grid-column: 1 / -1; }
+    .sos-wish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+    .silksong-section-nav { margin-top: -24px; }
+    .sos-hero { padding: 24px 20px 20px; }
+    .sos-overview, .sos-milestones, .sos-section, .sos-sources { margin: 14px; }
+    .sos-overview { grid-template-columns: 1fr; gap: 8px; }
+    .sos-stat-card { padding: 13px 15px; }
+    .sos-stat-card > strong { display: inline-block; margin: 0 0 0 9px; font-size: 1.35rem; }
+    .sos-stat-card .sos-progress { margin-top: 8px; }
+    .sos-milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sos-section { padding: 16px 13px; }
+    .sos-check-grid, .sos-route, .sos-wish-grid { grid-template-columns: 1fr; }
+    .sos-section-head { align-items: flex-start; }
+    .sos-fish-actions { justify-content: flex-start; }
+    .sos-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sos-filters .sos-search { grid-column: 1 / -1; }
+    .sos-fish-grid { grid-template-columns: 1fr; }
+    .sos-lure-order { gap: 6px; }
+    .sos-map-viewer { padding: 7px; }
+    .sos-map-dialog { gap: 7px; height: calc(100dvh - 14px); padding: 8px; }
+    .sos-map-toolbar { align-items: flex-start; flex-direction: column; }
+    .sos-map-controls { width: 100%; }
+    .sos-map-controls button { flex: 1; padding: 6px; }
+    .sos-map-original img { max-width: calc(100vw - 32px); max-height: calc(100dvh - 145px); }
+}
+
 /* === Stacked Card Groups === */
 .item-group {
     position: relative;

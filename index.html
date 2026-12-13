@@ -21,6 +21,11 @@
     <!-- 标题 -->
     <h1 id="pageTitle">Hollow Knight 112% 分析器</h1>
 
+    <div id="silksongSectionNav" class="silksong-section-nav" style="display:none;">
+        <button id="silksongBaseTab" class="active" type="button">本体完成度</button>
+        <button id="silksongDlcTab" type="button">悲恸之海扩展</button>
+    </div>
+
     <!-- 路径提示 -->
     <div class="path-hint-container">
         <span class="path-label">参考存档路径:</span>
@@ -38,6 +43,7 @@
         <button id="parseBtn">解析存档</button>
     </div>
 
+    <div id="baseGameView">
     <!-- 修改功能控制栏 -->
     <div id="modifierControls" class="modifier-controls" style="display:none;">
         <!-- 修改功能开关 -->
@@ -93,6 +99,29 @@
 
     <!-- 详细完成度 -->
     <div id="result"></div>
+    </div>
+
+    <section id="seaOfSorrowPanel" class="modifier-panel sea-of-sorrow-panel" style="display:none;"></section>
+
+    <div id="sosMapViewer" class="sos-map-viewer" aria-hidden="true">
+        <div class="sos-map-dialog" role="dialog" aria-modal="true" aria-label="钓点地图查看器" tabindex="-1">
+            <div class="sos-map-toolbar">
+                <strong id="sosMapViewerTitle">钓点地图</strong>
+                <div class="sos-map-controls">
+                    <button type="button" data-map-action="zoom-out" aria-label="缩小地图" title="缩小">−</button>
+                    <button type="button" data-map-action="zoom-in" aria-label="放大地图" title="放大">＋</button>
+                    <button type="button" data-map-action="reset" title="适应窗口">适应窗口</button>
+                    <button type="button" data-map-action="close" aria-label="关闭地图" title="关闭">关闭</button>
+                </div>
+            </div>
+            <div id="sosMapStage" class="sos-map-stage">
+                <a id="sosMapOriginalLink" class="sos-map-original" href="#" target="_blank" rel="noopener noreferrer" title="右键可在新标签页打开原图">
+                    <img id="sosMapViewerImage" alt="" draggable="false" referrerpolicy="no-referrer">
+                </a>
+            </div>
+            <p class="sos-map-hint">滚轮或按钮缩放 · 按住拖动平移 · 右键可在新标签页打开原图</p>
+        </div>
+    </div>
 
     <!-- 依赖库 -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
@@ -140,6 +169,8 @@
     <script src="js/rescue/hollowRescueMap.js"></script>
     <script src="js/rescue/silksongRescueMap.js"></script>
     <script src="js/rescue/memoryLocketMap.js"></script>
+    <script src="js/dlc/seaOfSorrowData.js"></script>
+    <script src="js/dlc/seaOfSorrow.js"></script>
 
     <!-- ========== 主控制 ========== -->
     <script src="js/main.js"></script>
