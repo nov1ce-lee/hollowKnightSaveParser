@@ -590,6 +590,40 @@ a.item:hover {
     line-height: 1.65;
 }
 
+.sos-hero-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.sos-hero-intro { flex: 1 1 auto; min-width: 0; }
+
+.sos-total-progress {
+    flex: 0 0 250px;
+    padding: 15px 18px;
+    border: 1px solid rgba(123, 184, 194, 0.48);
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(33, 74, 87, 0.76), rgba(15, 26, 39, 0.92));
+    box-shadow: inset 0 0 25px rgba(61, 133, 147, 0.12), 0 8px 22px rgba(0, 0, 0, 0.16);
+    text-align: right;
+}
+
+.sos-total-progress > span,
+.sos-total-progress > small { display: block; }
+.sos-total-progress > span { color: #a5c4c9; font-size: 0.78rem; }
+.sos-total-progress > strong {
+    display: block;
+    margin: 3px 0 9px;
+    color: #e4f0ed;
+    font: 700 2.55rem/1.05 'Cinzel', serif;
+    text-shadow: 0 0 15px rgba(140, 209, 208, 0.18);
+}
+.sos-total-progress > strong small { color: #b2c3c9; font: 500 0.95rem 'Spectral', serif; }
+.sos-total-progress > small { color: #8299a3; font-size: 0.72rem; }
+.sos-total-track { height: 5px; overflow: hidden; margin: 0 0 8px; border-radius: 99px; background: #263746; }
+.sos-total-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #5a9ba7, #c2e3d9); }
+
 .sos-hero-note {
     margin-top: 15px;
     padding-left: 12px;
@@ -623,6 +657,14 @@ a.item:hover {
     border-color: rgba(93, 158, 173, 0.64);
     box-shadow: inset 0 0 24px rgba(49, 104, 123, 0.11);
 }
+
+.sos-stat-card.accent > strong {
+    margin: 5px 0 11px;
+    font-size: clamp(2.45rem, 4vw, 3.15rem);
+    line-height: 1.05;
+}
+
+.sos-stat-card.accent > strong small { font-size: 1rem; }
 
 .sos-stat-card > span {
     display: block;
@@ -753,19 +795,17 @@ a.item:hover {
 }
 
 .sos-check-row {
-    display: flex;
-    align-items: center;
-    gap: 11px;
+    display: block;
     min-width: 0;
     padding: 12px 13px;
     border: 1px solid #303a49;
     border-radius: 8px;
     background: rgba(17, 24, 36, 0.82);
-    cursor: pointer;
 }
 
 .sos-check-row:hover { border-color: #536c7d; }
 .sos-check-row.is-done { background: rgba(42, 81, 83, 0.18); border-color: rgba(88, 144, 139, 0.45); }
+.sos-check-main { display: grid; grid-template-columns: 17px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-width: 0; }
 .sos-check-row input, .sos-fish-check input { width: 17px; height: 17px; flex: 0 0 17px; accent-color: #70a9a4; }
 .sos-check-row input:disabled, .sos-fish-check input:disabled { opacity: 0.9; }
 .sos-check-copy { min-width: 0; flex: 1; }
@@ -775,6 +815,15 @@ a.item:hover {
 .sos-source-tag { padding: 3px 7px; border-radius: 99px; color: #909ca4; background: rgba(100, 113, 128, 0.15); font-size: 0.67rem; white-space: nowrap; }
 .sos-source-tag.auto { color: #9bd2c8; background: rgba(78, 139, 127, 0.2); }
 .sos-source-tag.manual { color: #b6c5ce; }
+.sos-source-tag.active { color: #e0c28a; background: rgba(153, 116, 51, 0.2); }
+.sos-source-tag.pending { color: #9aa8b1; }
+.sos-row-hint { margin: 8px 0 0 27px; color: #8596a0; }
+.sos-row-hint summary { width: fit-content; color: #83aeb8; font: 0.72rem 'Spectral', serif; cursor: pointer; }
+.sos-row-hint p { margin: 6px 0 0; color: #9baab2; font-size: 0.76rem; line-height: 1.5; }
+.sos-wish-summary { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 13px; }
+.sos-wish-summary span { padding: 4px 8px; border: 1px solid #344451; border-radius: 999px; color: #a8bac1; background: rgba(23, 34, 46, 0.65); font-size: 0.72rem; }
+.sos-wish-summary span:first-child { color: #9bd2c8; border-color: rgba(78, 139, 127, 0.38); }
+.sos-wish-summary span:nth-child(2) { color: #e0c28a; border-color: rgba(153, 116, 51, 0.35); }
 
 .sos-route {
     display: grid;
@@ -803,8 +852,13 @@ a.item:hover {
 .sos-route li > span small { display: block; }
 .sos-route li > span strong { margin: 0 0 4px; color: #cedde0; font-size: 0.88rem; }
 .sos-route li > span small { color: #91a0ab; font-size: 0.79rem; line-height: 1.5; }
+.sos-route li > span em { display: block; margin-top: 6px; color: #879aa3; font-size: 0.76rem; font-style: normal; line-height: 1.5; }
 .sos-route li b { color: #8fc1c4; font: 700 0.9rem 'Cinzel', serif; }
 .sos-wish-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sos-route-details { padding: 11px 13px; border: 1px solid #303b49; border-radius: 8px; background: rgba(12, 18, 29, 0.6); }
+.sos-route-details > summary { color: #9fc1c6; font-size: 0.83rem; cursor: pointer; }
+.sos-route-details[open] > summary { margin-bottom: 12px; }
+.sos-route-details .sos-route { margin: 0; }
 
 .sos-fish-actions { display: flex; align-items: center; flex-wrap: wrap; justify-content: end; gap: 8px; }
 .sos-visible-count { color: #82939e; font-size: 0.74rem; white-space: nowrap; }
@@ -839,7 +893,7 @@ a.item:hover {
 
 .sos-filters {
     display: grid;
-    grid-template-columns: minmax(210px, 2fr) repeat(4, minmax(115px, 1fr));
+    grid-template-columns: minmax(190px, 2fr) repeat(5, minmax(105px, 1fr));
     gap: 9px;
     margin-bottom: 10px;
 }
@@ -920,6 +974,8 @@ a.item:hover {
 .sos-map-link img { display: block; box-sizing: border-box; width: 100%; height: 100%; padding: 4px; object-fit: contain; object-position: center; opacity: 0.88; transition: opacity 0.2s; }
 .sos-map-link:hover img { opacity: 1; }
 .sos-map-link span { position: absolute; right: 6px; bottom: 6px; padding: 3px 6px; border-radius: 4px; color: #d8e8e5; background: rgba(7, 12, 20, 0.82); font-size: 0.65rem; }
+.sos-map-link.sos-map-compact { height: auto; margin-top: 9px; padding: 7px 9px; border-color: #354d5a; color: #9fc8ca; font-size: 0.72rem; text-align: center; text-decoration: none; }
+.sos-map-link.sos-map-compact:hover { border-color: #78aeb8; color: #d9eeea; background: rgba(33, 58, 70, 0.72); }
 .sos-map-viewer { position: fixed; z-index: 10000; inset: 0; display: none; place-items: center; padding: 14px; background: rgba(3, 7, 12, 0.94); backdrop-filter: blur(5px); }
 .sos-map-viewer.is-open { display: grid; }
 .sos-map-dialog { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; width: min(1280px, 100%); height: min(920px, calc(100dvh - 28px)); padding: 12px; border: 1px solid #3a5362; border-radius: 10px; background: #0c131e; box-shadow: 0 20px 80px rgba(0, 0, 0, 0.62); }
@@ -936,12 +992,15 @@ a.item:hover {
 .sos-empty { grid-column: 1 / -1; padding: 28px; border: 1px dashed #3d4d5a; border-radius: 8px; color: #8798a2; text-align: center; }
 
 .sos-sources { display: grid; gap: 6px; padding: 16px 18px; border-top: 1px solid #303a49; color: #84949e; font-size: 0.76rem; line-height: 1.55; }
-.sos-sources strong { color: #a8b9c1; font-size: 0.78rem; }
+.sos-sources > summary { color: #a8b9c1; font-size: 0.78rem; cursor: pointer; }
+.sos-sources p { max-width: 1000px; margin: 4px 0; }
 .sos-sources a { color: #84b9c1; }
 .sos-sources small { color: #667884; }
 
 @media (max-width: 1000px) {
     .sos-fish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sos-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sos-overview .sos-stat-card:nth-child(3) { grid-column: 1 / -1; }
     .sos-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .sos-filters .sos-search { grid-column: 1 / -1; }
     .sos-wish-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -950,16 +1009,21 @@ a.item:hover {
 @media (max-width: 700px) {
     .silksong-section-nav { margin-top: -24px; }
     .sos-hero { padding: 24px 20px 20px; }
+    .sos-hero-head { align-items: stretch; flex-direction: column; gap: 15px; }
+    .sos-total-progress { flex-basis: auto; padding: 13px 16px; text-align: left; }
+    .sos-total-progress > strong { font-size: 2.35rem; }
     .sos-overview, .sos-milestones, .sos-section, .sos-sources { margin: 14px; }
-    .sos-overview { grid-template-columns: 1fr; gap: 8px; }
+    .sos-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .sos-stat-card { padding: 13px 15px; }
-    .sos-stat-card > strong { display: inline-block; margin: 0 0 0 9px; font-size: 1.35rem; }
+    .sos-stat-card > strong { display: block; margin: 5px 0; font-size: 1.35rem; }
+    .sos-stat-card.accent > strong { font-size: 2.15rem; }
     .sos-stat-card .sos-progress { margin-top: 8px; }
     .sos-milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sos-section { padding: 16px 13px; }
     .sos-check-grid, .sos-route, .sos-wish-grid { grid-template-columns: 1fr; }
     .sos-section-head { align-items: flex-start; }
     .sos-fish-actions { justify-content: flex-start; }
+    .sos-fish-actions .sos-section-count { white-space: nowrap; }
     .sos-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sos-filters .sos-search { grid-column: 1 / -1; }
     .sos-fish-grid { grid-template-columns: 1fr; }
