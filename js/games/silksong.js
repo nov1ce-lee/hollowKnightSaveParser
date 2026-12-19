@@ -720,7 +720,7 @@ window.GAMES.silksong = {
             items: [
                 { 
                     name: "髓骨洞窟-钟道兽", 
-                    icon: "https://huiji-public.huijistatic.com/hkss/uploads/9/93/Bell_Beast_Idle.png",
+                    icon: "https://huiji-public.huijistatic.com/hkss/uploads/8/84/B_Bell_Beast.png",
                     wiki: "https://hkss.huijiwiki.com/wiki/丝之心",
                     sceneCheck: { scene: "Memory_Silk_Heart_BellBeast", id: "glow_rim_Remasker", type: "bool" },
                 },
@@ -834,11 +834,11 @@ window.GAMES.silksong = {
             max: 5,
             key: "maxHealthBase",
             items: [
-                { name: "+1", icon: "https://huiji-thumb.huijistatic.com/hkss/uploads/thumb/5/56/SS_Ancient_Mask.png", wiki: "https://hkss.huijiwiki.com/wiki/面具碎片_(丝之歌)" },
-                { name: "+2", icon: "https://huiji-thumb.huijistatic.com/hkss/uploads/thumb/5/56/SS_Ancient_Mask.png", wiki: "https://hkss.huijiwiki.com/wiki/面具碎片_(丝之歌)" },
-                { name: "+3", icon: "https://huiji-thumb.huijistatic.com/hkss/uploads/thumb/5/56/SS_Ancient_Mask.png", wiki: "https://hkss.huijiwiki.com/wiki/面具碎片_(丝之歌)" },
-                { name: "+4", icon: "https://huiji-thumb.huijistatic.com/hkss/uploads/thumb/5/56/SS_Ancient_Mask.png", wiki: "https://hkss.huijiwiki.com/wiki/面具碎片_(丝之歌)" },
-                { name: "+5", icon: "https://huiji-thumb.huijistatic.com/hkss/uploads/thumb/5/56/SS_Ancient_Mask.png", wiki: "https://hkss.huijiwiki.com/wiki/面具碎片_(丝之歌)" }
+                { name: "+1", icon: "https://huiji-public.huijistatic.com/hkss/uploads/5/56/SS_Ancient_Mask.png", wiki: "https://hkss.huijiwiki.com/wiki/面具碎片_(丝之歌)" },
+                { name: "+2", icon: "https://huiji-public.huijistatic.com/hkss/uploads/5/56/SS_Ancient_Mask.png", wiki: "https://hkss.huijiwiki.com/wiki/面具碎片_(丝之歌)" },
+                { name: "+3", icon: "https://huiji-public.huijistatic.com/hkss/uploads/5/56/SS_Ancient_Mask.png", wiki: "https://hkss.huijiwiki.com/wiki/面具碎片_(丝之歌)" },
+                { name: "+4", icon: "https://huiji-public.huijistatic.com/hkss/uploads/5/56/SS_Ancient_Mask.png", wiki: "https://hkss.huijiwiki.com/wiki/面具碎片_(丝之歌)" },
+                { name: "+5", icon: "https://huiji-public.huijistatic.com/hkss/uploads/5/56/SS_Ancient_Mask.png", wiki: "https://hkss.huijiwiki.com/wiki/面具碎片_(丝之歌)" }
             ],
             transform(value) {
                 return value - 5;

@@ -27,7 +27,7 @@ document.getElementById("parseBtn").onclick = async () => {
         currentSave = currentFullJson.playerData || currentFullJson;
 
         window.SaveRenderer.renderResult(currentSave, currentGame, currentFullJson);
-        if (window.SeaOfSorrow) {
+        if (currentGame.id === "silksong" && window.SeaOfSorrow) {
             window.SeaOfSorrow.render(currentSave, currentFullJson, currentFileName);
         }
         
